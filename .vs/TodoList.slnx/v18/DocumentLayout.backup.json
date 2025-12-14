@@ -33,8 +33,7 @@
               "RelativeToolTip": "TodoList\\TodoItem.cs",
               "ViewState": "AgIAAAcAAAAAAAAAAAAQwBAAAAAaAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-11T09:08:46.995Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-12-11T09:08:46.995Z"
             },
             {
               "$type": "Document",
@@ -56,7 +55,7 @@
               "RelativeDocumentMoniker": "TodoList\\Program.cs",
               "ToolTip": "C:\\Users\\aksh\\Documents\\lexicon\\c-sharp\\TodoList\\TodoList\\Program.cs*",
               "RelativeToolTip": "TodoList\\Program.cs*",
-              "ViewState": "AgIAAH4AAAAAAAAAAAAAAI0AAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAIQAAAAAAAAAAAAAAJIAAABZAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-12-10T08:36:09.648Z",
               "EditorCaption": ""

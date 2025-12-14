@@ -20,6 +20,7 @@ while (HasQuit == false)
     Console.WriteLine("(3) Edit task (edit, mark as done)");
     Console.WriteLine("(4) Remove a task");
     Console.WriteLine("(5) Save and Quit");
+    Console.WriteLine("(6) Populate dummy data for demo purposes");
 
     string response = Console.ReadLine();
     switch(response)
@@ -136,6 +137,16 @@ while (HasQuit == false)
             HasQuit = true;
             SaveTodos();
             ChangeTextColor(ConsoleColor.Green , "All tasks saved!");
+            Console.WriteLine("Press 'ENTER' to clear");
+            Console.ReadLine();
+            break;
+
+        case "6":
+            TodoList.Add(new TodoItem("clean the house", false, new DateTime(2025,12,20), "cleaning"));
+            TodoList.Add(new TodoItem("do laundry", false, new DateTime(2025,12,20), "cleaning"));
+            TodoList.Add(new TodoItem("do grocery shopping", false, new DateTime(2025,12,20), "grocery"));
+
+            ChangeTextColor(ConsoleColor.Green, "Demo data populated");
             Console.WriteLine("Press 'ENTER' to clear");
             Console.ReadLine();
             break;

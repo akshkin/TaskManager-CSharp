@@ -12,3 +12,4 @@ C:\Users\aksh\Documents\lexicon\c-sharp\TodoList\TodoList\obj\Debug\net10.0\refi
 C:\Users\aksh\Documents\lexicon\c-sharp\TodoList\TodoList\obj\Debug\net10.0\TodoList.pdb
 C:\Users\aksh\Documents\lexicon\c-sharp\TodoList\TodoList\obj\Debug\net10.0\TodoList.genruntimeconfig.cache
 C:\Users\aksh\Documents\lexicon\c-sharp\TodoList\TodoList\obj\Debug\net10.0\ref\TodoList.dll
+C:\Users\aksh\Documents\lexicon\c-sharp\TodoList\TodoList\obj\Debug\net10.0\TodoList.sourcelink.json
