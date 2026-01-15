@@ -1,7 +1,6 @@
-﻿
-namespace TodoList;
+﻿namespace TodoList.Models;
 
-class TodoItem
+public class TodoItem
 {
     public string Id;
     public string Title { get; set; }
