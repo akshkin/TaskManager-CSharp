@@ -1,4 +1,5 @@
-﻿using TodoList.Helpers;
+﻿using System;
+using TodoList.Helpers;
 using TodoList.Models;
 
 namespace TodoList.Services;
@@ -24,8 +25,7 @@ public static class MenuActions
             "p" => manager.SortByProject(),
             _ => todos
         };
-
-        ConsoleHelpers.ShowTodoList(list);
+        ConsoleHelpers.ShowTodoTable(list);
         Console.WriteLine("\nPress any key to go back to main menu");
         Console.ReadKey();
     }
@@ -61,19 +61,15 @@ public static class MenuActions
         }
 
         Console.WriteLine("Select a task to edit:");
-        ConsoleHelpers.ShowTodoList(todos);
 
-        Console.Write("Enter number: ");
-        string input = Console.ReadLine();
+        int selectedIndex = ConsoleHelpers.SelectFromTable(todos);
 
-        if (!int.TryParse(input, out int index) || index < 1 || index > todos.Count)
+        if (selectedIndex < 0) 
         {
-            ConsoleHelpers.ChangeTextColor(ConsoleColor.Red, "Invalid selection");
-            Console.ReadKey();
             return;
         }
 
-        TodoItem item = todos[index - 1];
+        TodoItem item = todos[selectedIndex];
 
         Console.WriteLine("Press Enter to keep current value.");
 
@@ -114,19 +110,14 @@ public static class MenuActions
         }
 
         Console.WriteLine("Select a task to delete:");
-        ConsoleHelpers.ShowTodoList(todos);
+        int selectedIndex = ConsoleHelpers.SelectFromTable(todos);
 
-        Console.Write("Enter number: ");
-        string input = Console.ReadLine();
-
-        if (!int.TryParse(input, out int index) || index < 1 || index > todos.Count)
+        if (selectedIndex < 0)
         {
-            ConsoleHelpers.ChangeTextColor(ConsoleColor.Red, "Invalid selection");
-            Console.ReadKey();
             return;
         }
 
-        manager.RemoveTodo(index - 1);
+        manager.RemoveTodo(selectedIndex);
         storage.SaveTodos(todos);
 
         ConsoleHelpers.ChangeTextColor(ConsoleColor.Green, "Task deleted!");

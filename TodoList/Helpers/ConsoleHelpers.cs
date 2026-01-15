@@ -14,20 +14,6 @@ public static class ConsoleHelpers
         return false;
     }
 
-    public static void ShowTodoList(List<TodoItem> list)
-    {
-        int i = 1;
-        Console.WriteLine(
-           $"{"No.",-4}{"Title",-25}{"Due Date",-15}{"Project",-15}{"Status",-10}"
-       );
-        Console.WriteLine("-------------------------------------------------------------------");
-        foreach (TodoItem Todo in list)
-        {
-            Console.Write($"{i++,-4}");
-            Todo.PrintTodoItem();
-        }
-    }
-
     public static void ChangeTextColor(ConsoleColor color, string message)
     {
         Console.ForegroundColor = color;
@@ -35,4 +21,60 @@ public static class ConsoleHelpers
         Console.ResetColor();
     }
 
+    public static void ShowTodoTable(List<TodoItem> todos, int selectedIndex = -1)
+    {
+        Console.WriteLine();
+        Console.WriteLine(
+            $"{"No.", -4}{"Title", -25}{"Due Date", -15}{"Project",-15}{"Status",-10}"
+        );
+
+        Console.WriteLine(new string('-', 80));
+
+        for (int i = 0; i < todos.Count; i++)
+        {
+            var todo = todos[i];
+            if (i == selectedIndex)
+            {
+                Console.BackgroundColor = ConsoleColor.DarkCyan;
+                Console.ForegroundColor = ConsoleColor.Black;
+            }
+            Console.Write($"{(i + 1).ToString(),-4}");
+            todo.PrintTodoItem();
+            Console.ResetColor();
+        }
+
+        Console.WriteLine();
+    }
+
+    public static int SelectFromTable(List<TodoItem> todos)
+    {
+        int index = 0;
+
+        while (true)
+        {
+            Console.Clear();
+            Console.WriteLine("Use arrow keys to navigate up and down, 'Enter' to select, 'Esc' to cancel\n");
+
+            ShowTodoTable(todos, index);
+
+            var key = Console.ReadKey(true).Key;
+
+            switch (key)
+            {
+                case ConsoleKey.UpArrow:
+                    if (index > 0) index--;
+                    break;
+
+                case ConsoleKey.DownArrow:
+                    if (index < todos.Count - 1) index++;
+                    break;
+
+                case ConsoleKey.Enter:
+                    return index;
+
+                case ConsoleKey.Escape:
+                    return -1;
+            }
+        }
+    }
 }
