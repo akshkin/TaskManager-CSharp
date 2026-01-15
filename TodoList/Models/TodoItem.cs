@@ -1,4 +1,6 @@
-﻿namespace TodoList.Models;
+﻿using System.Net.NetworkInformation;
+
+namespace TodoList.Models;
 
 public class TodoItem
 {
@@ -24,6 +26,11 @@ public class TodoItem
         {
             StatusText = "Completed";
         }
-        Console.WriteLine($"{Title} | {Project} | {DueDate:yyyy-MM-dd} | {StatusText}");
+        Console.WriteLine(
+            $"{Title, -25}" +
+            $"{DueDate.ToString("yyyy-MM-dd"),-15}" +
+            $"{Project, -15}" +
+            $"{StatusText, -10}"
+        );
     }
 }

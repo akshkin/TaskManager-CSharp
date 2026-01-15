@@ -17,12 +17,13 @@ public static class ConsoleHelpers
     public static void ShowTodoList(List<TodoItem> list)
     {
         int i = 1;
-
-        Console.WriteLine("No.| Title  |  Project  |  Due Date   |  Status");
-        Console.WriteLine("-----------------------------------------------");
+        Console.WriteLine(
+           $"{"No.",-4}{"Title",-25}{"Due Date",-15}{"Project",-15}{"Status",-10}"
+       );
+        Console.WriteLine("-------------------------------------------------------------------");
         foreach (TodoItem Todo in list)
         {
-            Console.Write($"{i++}) ");
+            Console.Write($"{i++,-4}");
             Todo.PrintTodoItem();
         }
     }
