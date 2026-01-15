@@ -62,7 +62,7 @@ public static class MenuActions
 
         Console.WriteLine("Select a task to edit:");
 
-        int selectedIndex = ConsoleHelpers.SelectFromTable(todos);
+        int selectedIndex = ConsoleHelpers.SelectFromTable(todos, "edit");
 
         if (selectedIndex < 0) 
         {
@@ -93,7 +93,8 @@ public static class MenuActions
             item.Status = true;
 
         storage.SaveTodos(todos);
-
+        Console.Clear();
+        ConsoleHelpers.ShowTodoTable(todos);
         ConsoleHelpers.ChangeTextColor(ConsoleColor.Green, "Task updated!");
         Console.WriteLine("\nPress any key to go back to main menu");
         Console.ReadKey();
@@ -110,7 +111,7 @@ public static class MenuActions
         }
 
         Console.WriteLine("Select a task to delete:");
-        int selectedIndex = ConsoleHelpers.SelectFromTable(todos);
+        int selectedIndex = ConsoleHelpers.SelectFromTable(todos, "delete");
 
         if (selectedIndex < 0)
         {

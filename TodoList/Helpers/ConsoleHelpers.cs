@@ -1,4 +1,6 @@
-﻿using TodoList.Models;
+﻿using System.Data.SqlTypes;
+using TodoList.Models;
+using TodoList.Services;
 
 namespace TodoList.Helpers;
 
@@ -46,14 +48,15 @@ public static class ConsoleHelpers
         Console.WriteLine();
     }
 
-    public static int SelectFromTable(List<TodoItem> todos)
+    public static int SelectFromTable(List<TodoItem> todos, string action)
     {
         int index = 0;
 
         while (true)
         {
             Console.Clear();
-            Console.WriteLine("Use arrow keys to navigate up and down, 'Enter' to select, 'Esc' to cancel\n");
+            MenuManager.ShowHeader($"{action} a task");
+            Console.WriteLine("Use arrow keys to navigate up and down, 'Enter' to select, 'Esc' to cancel or 'Spacebar' to toggle status\n");
 
             ShowTodoTable(todos, index);
 
@@ -74,6 +77,12 @@ public static class ConsoleHelpers
 
                 case ConsoleKey.Escape:
                     return -1;
+
+                case ConsoleKey.Spacebar:
+                    todos[index].Status = !todos[index].Status;
+                    Console.Beep(800, 50);
+                    ShowTodoTable(todos, index);
+                    break;
             }
         }
     }

@@ -37,6 +37,7 @@ public static class MenuManager
         switch (choice)
         {
             case "1":
+                ShowHeader("All your tasks");
                 MenuActions.ShowList(manager);
                 return false;
 
@@ -46,12 +47,10 @@ public static class MenuManager
                 return false;
 
             case "3":
-                ShowHeader("Edit a task");
                 MenuActions.EditTask(manager, storage);
                 return false;
 
             case "4":
-                ShowHeader("Delete a task");
                 MenuActions.RemoveTask(manager, storage);
                 return false;
 
